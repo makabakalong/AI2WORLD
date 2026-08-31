@@ -1,0 +1,26 @@
+name: Research or feature proposal
+description: Propose an experiment, validation layer, scene, or product capability.
+title: "[Proposal]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis or user need
+      description: State the falsifiable research claim or concrete workflow need.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Proposed evidence
+      description: What data, baseline, metric, and failure case would establish value?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Smallest useful scope
+      description: Describe the smallest implementation that could test the idea.
+    validations:
+      required: true
