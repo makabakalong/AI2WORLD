@@ -1,0 +1,17 @@
+project: ai2world-mechanical-world-model
+seed: 123
+unit_system: normalized_local
+oracle:
+  singular_value_tolerance: 1.0e-9
+  allowed_axis_threshold: 0.9
+voxelization:
+  resolution: 32
+  channels:
+    - base_occupancy
+    - moving_occupancy
+    - base_sdf
+    - moving_sdf
+next_milestone:
+  simulator: mujoco
+  probe_directions: 12
+  horizon_steps: 50

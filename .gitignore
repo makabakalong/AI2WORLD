@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+runs/
+data/raw/
+data/processed/
+node_modules/
+web/dist/
+web/test-results/
+reports/web_desktop.png
+reports/web_mobile.png
