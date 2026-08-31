@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5f6" />
+    <title>AI2WORLD · 几何到运动实验台</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">A2</div>
+          <div>
+            <div class="brand-name">AI2WORLD</div>
+            <div class="brand-subtitle">几何到运动实验台</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="validation-badge" id="global-status">
+            <i data-lucide="circle-check"></i>
+            <span>载入验证结果</span>
+          </div>
+          <button class="icon-button" id="reset-view" type="button" title="重置视角" aria-label="重置视角">
+            <i data-lucide="scan"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="scene-sidebar" aria-label="机械场景">
+          <div class="section-label">验证场景</div>
+          <nav id="scene-list" class="scene-list"></nav>
+          <div class="sidebar-footer">
+            <span class="legend-dot base-dot"></span>基座
+            <span class="legend-dot moving-dot"></span>运动件
+            <span class="legend-dot contact-dot"></span>约束样本
+          </div>
+        </aside>
+
+        <section class="viewport-shell" aria-label="三维机械场景">
+          <div id="viewport" class="viewport"></div>
+          <div class="viewport-toolbar">
+            <div class="segmented-control" aria-label="显示模式">
+              <button type="button" class="segment active" data-mode="solid">
+                <i data-lucide="box"></i><span>实体</span>
+              </button>
+              <button type="button" class="segment" data-mode="voxel">
+                <i data-lucide="grid-3x3"></i><span>体素</span>
+              </button>
+            </div>
+            <button class="tool-button active" id="toggle-contacts" type="button" title="显示或隐藏约束样本与法向">
+              <i data-lucide="scan-line"></i><span>约束</span>
+            </button>
+          </div>
+          <div class="scene-mobile-select">
+            <label for="scene-select">场景</label>
+            <select id="scene-select"></select>
+          </div>
+          <div class="axis-key" aria-label="局部坐标轴">
+            <span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span>
+          </div>
+          <div class="probe-feedback idle" id="probe-feedback">
+            <span class="feedback-kicker">当前状态</span>
+            <strong>选择一个方向开始试探</strong>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="验证结果">
+          <div class="inspector-heading">
+            <div>
+              <div class="section-label">当前结构</div>
+              <h1 id="scene-title">载入中</h1>
+            </div>
+            <div class="dof-readout"><strong id="dof-count">—</strong><span>DOF</span></div>
+          </div>
+          <p class="scene-description" id="scene-description"></p>
+
+          <section class="result-section">
+            <div class="result-heading">
+              <h2>允许运动</h2>
+              <span class="pass-state" id="scene-pass">校验中</span>
+            </div>
+            <div id="allowed-axes" class="allowed-axes"></div>
+          </section>
+
+          <section class="result-section response-section">
+            <h2>六轴双向响应</h2>
+            <div id="response-list" class="response-list"></div>
+          </section>
+
+          <section class="result-section validation-section">
+            <h2>验证链路</h2>
+            <div id="validation-layers" class="validation-layers"></div>
+          </section>
+
+          <div class="boundary-note">
+            当前结果描述理想约束、有限几何扰动与一组 MuJoCo 接触对照，不代表工业公差或完整动力学。
+          </div>
+        </aside>
+      </main>
+
+      <footer class="probe-dock">
+        <div class="probe-title">
+          <span class="section-label">施加局部扰动</span>
+          <strong>12 方向试探</strong>
+        </div>
+        <div class="probe-actions" id="probe-actions"></div>
+        <div class="play-controls">
+          <button class="icon-button primary" id="auto-play" type="button" title="自动依次试探" aria-label="自动依次试探">
+            <i data-lucide="play"></i>
+          </button>
+          <button class="icon-button" id="reset-motion" type="button" title="复位运动件" aria-label="复位运动件">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
